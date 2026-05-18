@@ -1,0 +1,781 @@
+workers=16 loops=30 files=17 GOMAXPROCS=16
+fatal error: unexpected signal during runtime execution
+[signal SIGBUS: bus error code=0x1 addr=0x102b248c0 pc=0x102b248c0]
+
+goroutine 18 gp=0x36af34878f00 m=21 mp=0x36af34e80008 [running]:
+runtime.throw({0x1027c1938?, 0x102608cd4?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/panic.go:1229 +0x38 fp=0x36af3dd339f0 sp=0x36af3dd339c0 pc=0x10260ac68
+runtime.sigpanic()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/signal_unix.go:915 +0x350 fp=0x36af3dd33a50 sp=0x36af3dd339f0 pc=0x10260c8a0
+runtime: g 18: unexpected return pc for runtime.sigpanic called from 0x102b248c0
+stack: frame={sp:0x36af3dd339f0, fp:0x36af3dd33a50} stack=[0x36af3dd32000,0x36af3dd34000)
+                   7 6 5 4  3 2 1 0   f e d c  b a 9 8  0123456789abcdef
+000036af3dd338f0: 00000000 00000000  00000000 00000000  ................
+000036af3dd33900: 00000000 00000000  00000000 00000000  ................
+000036af3dd33910: 00000000 00000000  00000000 00000000  ................
+000036af3dd33920: 00000000 00000000  00000000 00000000  ................
+000036af3dd33930: 00000000 00000000  00000000 00000000  ................
+000036af3dd33940: 00000000 00000000  00000000 00000000  ................
+000036af3dd33950: 00000001 02a81030  00000000 00000000  0...............
+000036af3dd33960: 000036af 3cbe7500  000036af 3dd33978  .u.<.6..x9.=.6..
+000036af3dd33970: 00000001 025d5f48  000036af 3dd339b8  H_]......9.=.6..
+                  ^ <runtime.fatalthrow+0x48>
+000036af3dd33980: 00000001 0260ac68  000036af 3dd33998  h.`......9.=.6..
+                  ^ <runtime.throw+0x38>
+000036af3dd33990: 000036af 34878f00  00000001 025d5f60  ...4.6..`_].....
+                                     ^ <runtime.fatalthrow.func1+0x0>
+000036af3dd339a0: 000036af 34878f00  00000001 0260ac68  ...4.6..h.`.....
+                                     ^ <runtime.throw+0x38>
+000036af3dd339b0: 000036af 3dd339c0  000036af 3dd339e8  .9.=.6...9.=.6..
+000036af3dd339c0: 00000001 0260c8a0  000036af 3dd339d0  ..`......9.=.6..
+                  ^ <runtime.sigpanic+0x350>
+000036af3dd339d0: 00000001 025d5a00  00000001 027c1938  .Z].....8.|.....
+                  ^ <runtime.throw.func1+0x0>
+000036af3dd339e0: 00000000 0000002a  00000001 02a81030  *.......0.......
+000036af3dd339f0: 00000001 02b248c0  00000001 027c1938  .H......8.|.....
+                  ^ SP
+000036af3dd33a00: 00000001 02608cd4  00000001 02a81030  ..`.....0.......
+                  ^ <runtime.mallocgc+0xb4>
+000036af3dd33a10: 00000001 02b248c0  000036af 3cbe7500  .H.......u.<.6..
+000036af3dd33a20: 00000001 025f0dbc  000036af 34878f00  .._........4.6..
+                  ^ <runtime.makeslicecopy+0xcc>
+000036af3dd33a30: 00000001 02768430  000036af 3606ec08  0.v........6.6..
+                  ^ <github.com/tetratelabs/wazero/internal/engine/wazevo.(*callEngine).callWithStack.func1+0x0>
+000036af3dd33a40: 000036af 3dd339c8  00000001 02a81030  .9.=.6..0.......
+000036af3dd33a50: 00000001 02b248c0  000036af 3cbe7500  .H.......u.<.6..
+                  ^ FP
+000036af3dd33a60: 00000001 025f0dbc  000036af 3dd33a00  .._......:.=.6..
+                  ^ <runtime.makeslicecopy+0xcc>
+000036af3dd33a70: 00000000 00000000  00000001 2bbbfc60  ........`..+....
+000036af3dd33a80: 00000000 00000008  000036af 3dd33ad8  .........:.=.6..
+000036af3dd33a90: 00000001 02766aa4  00000000 00000028  .jv.....(.......
+                  ^ <github.com/tetratelabs/wazero/internal/engine/wazevo.(*callEngine).Call+0xf4>
+000036af3dd33aa0: 00000000 00000000  000036af 36538000  ..........S6.6..
+000036af3dd33ab0: 00000001 02a81030  00000001 02b248c0  0........H......
+000036af3dd33ac0: 00000000 00000028  000036af 3dd33a30  (.......0:.=.6..
+000036af3dd33ad0: 00000000 00000000  000036af 3dd33b48  ........H;.=.6..
+000036af3dd33ae0: 00000001 02783c78  000036af 3606ec08  x<x........6.6..
+                  ^ <github.com/llehouerou/go-faad2.(*Decoder).Init+0x268>
+000036af3dd33af0: 00000001 02a81030  00000001 02b248c0  0........H......
+000036af3dd33b00: 000036af 3c7b1140  00000000 00000005  @.{<.6..........
+000036af3dd33b10: 00000001 02783bd4  00000000 00000005  .;x.............
+                  ^ <github.com/llehouerou/go-faad2.(*Decoder).Init+0x1c4>
+000036af3dd33b20: 000036af 3c7b1140  00000000 00000028  @.{<.6..(.......
+000036af3dd33b30: 00000001 02a13260  00000000 00000001  `2..............
+000036af3dd33b40: 00000000 00000000  000036af 3dd33d08  .........=.=.6..
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 1 gp=0x36af346801e0 m=nil [sync.WaitGroup.Wait]:
+runtime.gopark(0x102b08620?, 0x36af3486e70c?, 0x70?, 0x0?, 0x40?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34f04cd0 sp=0x36af34f04cb0 pc=0x10260ad7c
+runtime.goparkunlock(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:468
+runtime.semacquire1(0x36af34868ba8, 0x0, 0x1, 0x0, 0x19)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sema.go:192 +0x244 fp=0x36af34f04d20 sp=0x36af34f04cd0 pc=0x1025ed4c4
+sync.runtime_SemacquireWaitGroup(0x1025e34a0?, 0xe8?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sema.go:114 +0x38 fp=0x36af34f04d60 sp=0x36af34f04d20 pc=0x10260c368
+sync.(*WaitGroup).Wait(0x36af34868ba0)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/sync/waitgroup.go:206 +0xa8 fp=0x36af34f04d90 sp=0x36af34f04d60 pc=0x102617618
+main.main()
+	/tmp/faad2_race/main.go:86 +0x67c fp=0x36af34f04f30 sp=0x36af34f04d90 pc=0x1027a6f0c
+runtime.main()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:290 +0x2b4 fp=0x36af34f04fd0 sp=0x36af34f04f30 pc=0x1025d9204
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34f04fd0 sp=0x36af34f04fd0 pc=0x1026115f4
+
+goroutine 2 gp=0x36af34680780 m=nil [force gc (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af346e0f90 sp=0x36af346e0f70 pc=0x10260ad7c
+runtime.goparkunlock(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:468
+runtime.forcegchelper()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:375 +0xb4 fp=0x36af346e0fd0 sp=0x36af346e0f90 pc=0x1025d9524
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af346e0fd0 sp=0x36af346e0fd0 pc=0x1026115f4
+created by runtime.init.7 in goroutine 1
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:363 +0x24
+
+goroutine 3 gp=0x36af34680d20 m=nil [GC sweep wait]:
+runtime.gopark(0x1?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af346e1770 sp=0x36af346e1750 pc=0x10260ad7c
+runtime.goparkunlock(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:468
+runtime.bgsweep(0x36af346f8000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgcsweep.go:324 +0x178 fp=0x36af346e17b0 sp=0x36af346e1770 pc=0x1025c4628
+runtime.gcenable.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:214 +0x20 fp=0x36af346e17d0 sp=0x36af346e17b0 pc=0x1025b5a70
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af346e17d0 sp=0x36af346e17d0 pc=0x1026115f4
+created by runtime.gcenable in goroutine 1
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:214 +0x6c
+
+goroutine 4 gp=0x36af346812c0 m=nil [GC scavenge wait]:
+runtime.gopark(0x10000?, 0x1027c80c0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af346e1f60 sp=0x36af346e1f40 pc=0x10260ad7c
+runtime.goparkunlock(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:468
+runtime.(*scavengerState).park(0x102afe040)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgcscavenge.go:425 +0x5c fp=0x36af346e1f90 sp=0x36af346e1f60 pc=0x1025c213c
+runtime.bgscavenge(0x36af346f8000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgcscavenge.go:658 +0xac fp=0x36af346e1fb0 sp=0x36af346e1f90 pc=0x1025c26dc
+runtime.gcenable.gowrap2()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:215 +0x20 fp=0x36af346e1fd0 sp=0x36af346e1fb0 pc=0x1025b5a30
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af346e1fd0 sp=0x36af346e1fd0 pc=0x1026115f4
+created by runtime.gcenable in goroutine 1
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:215 +0xac
+
+goroutine 5 gp=0x36af346814a0 m=nil [GOMAXPROCS updater (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af346e2770 sp=0x36af346e2750 pc=0x10260ad7c
+runtime.goparkunlock(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:468
+runtime.updateMaxProcsGoroutine()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:7095 +0xf4 fp=0x36af346e27d0 sp=0x36af346e2770 pc=0x1025e7b74
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af346e27d0 sp=0x36af346e27d0 pc=0x1026115f4
+created by runtime.defaultGOMAXPROCSUpdateEnable in goroutine 1
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:7083 +0x48
+
+goroutine 6 gp=0x36af34681680 m=nil [finalizer wait]:
+runtime.gopark(0x0?, 0x0?, 0xb8?, 0x5?, 0x10260b8e4?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af346e0580 sp=0x36af346e0560 pc=0x10260ad7c
+runtime.runFinalizers()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mfinal.go:210 +0x100 fp=0x36af346e07d0 sp=0x36af346e0580 pc=0x1025b4a90
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af346e07d0 sp=0x36af346e07d0 pc=0x1026115f4
+created by runtime.createfing in goroutine 1
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mfinal.go:172 +0x78
+
+goroutine 7 gp=0x36af34681860 m=nil [cleanup wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af346e2f50 sp=0x36af346e2f30 pc=0x10260ad7c
+runtime.goparkunlock(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:468
+runtime.(*cleanupQueue).dequeue(0x102afe180)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mcleanup.go:522 +0x160 fp=0x36af346e2f90 sp=0x36af346e2f50 pc=0x1025b1b40
+runtime.runCleanups()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mcleanup.go:718 +0x40 fp=0x36af346e2fd0 sp=0x36af346e2f90 pc=0x1025b2290
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af346e2fd0 sp=0x36af346e2fd0 pc=0x1026115f4
+created by runtime.(*cleanupQueue).createGs in goroutine 1
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mcleanup.go:672 +0x108
+
+goroutine 8 gp=0x36af34681a40 m=0 mp=0x102afefe0 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af349059c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34905990 sp=0x36af34905940 pc=0x10260dc60
+syscall.syscall(0x36af34905a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af349059e0 sp=0x36af34905990 pc=0x10261f194
+syscall.read(0x36af3490c060?, {0x36af3bc66000?, 0x380010000905a01?, 0x12b9a6308?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34905a20 sp=0x36af349059e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af3490c060, {0x36af3bc66000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34905ac0 sp=0x36af34905a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af3490a010, {0x36af3bc66000?, 0xd0000?, 0xd0000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34905b00 sp=0x36af34905ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af3490a010})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34905c90 sp=0x36af34905b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af3490a010})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34905d10 sp=0x36af34905c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af346fe3f0?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34905eb0 sp=0x36af34905d10 pc=0x1027a72b0
+main.main.func1(0x0)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34905fb0 sp=0x36af34905eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34905fd0 sp=0x36af34905fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34905fd0 sp=0x36af34905fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 9 gp=0x36af34681c20 m=15 mp=0x36af3489e808 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af3478a9c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af3478a990 sp=0x36af3478a940 pc=0x10260dc60
+syscall.syscall(0x36af3478aa18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af3478a9e0 sp=0x36af3478a990 pc=0x10261f194
+syscall.read(0x36af3489a0c0?, {0x36af3500e000?, 0x38001000078aa01?, 0x12ba67d48?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af3478aa20 sp=0x36af3478a9e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af3489a0c0, {0x36af3500e000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af3478aac0 sp=0x36af3478aa20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34898020, {0x36af3500e000?, 0x1d4000?, 0x1d4000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af3478ab00 sp=0x36af3478aac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34898020})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af3478ac90 sp=0x36af3478ab00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34898020})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af3478ad10 sp=0x36af3478ac90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af3486c000?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af3478aeb0 sp=0x36af3478ad10 pc=0x1027a72b0
+main.main.func1(0x1)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af3478afb0 sp=0x36af3478aeb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af3478afd0 sp=0x36af3478afb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af3478afd0 sp=0x36af3478afd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 10 gp=0x36af34878000 m=16 mp=0x36af34b86008 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af34b949c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34b94990 sp=0x36af34b94940 pc=0x10260dc60
+syscall.syscall(0x36af34b94a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af34b949e0 sp=0x36af34b94990 pc=0x10261f194
+syscall.read(0x36af34d92000?, {0x36af347c6000?, 0x4000010100b94a98?, 0x12ba64788?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34b94a20 sp=0x36af34b949e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af34d92000, {0x36af347c6000, 0x4000, 0x4000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34b94ac0 sp=0x36af34b94a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34d82008, {0x36af347c6000?, 0x10261fc90?, 0x10?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34b94b00 sp=0x36af34b94ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34d82008})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34b94c90 sp=0x36af34b94b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34d82008})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34b94d10 sp=0x36af34b94c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af346f8980?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34b94eb0 sp=0x36af34b94d10 pc=0x1027a72b0
+main.main.func1(0x2)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34b94fb0 sp=0x36af34b94eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34b94fd0 sp=0x36af34b94fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34b94fd0 sp=0x36af34b94fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 11 gp=0x36af348781e0 m=8 mp=0x36af346e5808 [running]:
+	goroutine running on other thread; stack unavailable
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 12 gp=0x36af348783c0 m=20 mp=0x36af34d81008 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af347899c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34789990 sp=0x36af34789940 pc=0x10260dc60
+syscall.syscall(0x36af34789a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af347899e0 sp=0x36af34789990 pc=0x10261f194
+syscall.read(0x36af3489a060?, {0x36af3b7d4000?, 0x380010000789a01?, 0x12b9e4b48?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34789a20 sp=0x36af347899e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af3489a060, {0x36af3b7d4000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34789ac0 sp=0x36af34789a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34898010, {0x36af3b7d4000?, 0x138000?, 0x138000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34789b00 sp=0x36af34789ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34898010})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34789c90 sp=0x36af34789b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34898010})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34789d10 sp=0x36af34789c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af346fe930?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34789eb0 sp=0x36af34789d10 pc=0x1027a72b0
+main.main.func1(0x4)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34789fb0 sp=0x36af34789eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34789fd0 sp=0x36af34789fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34789fd0 sp=0x36af34789fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 13 gp=0x36af348785a0 m=10 mp=0x36af34700808 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af34c109c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34c10990 sp=0x36af34c10940 pc=0x10260dc60
+syscall.syscall(0x36af34c10a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af34c109e0 sp=0x36af34c10990 pc=0x10261f194
+syscall.read(0x36af34c92000?, {0x36af3da68000?, 0x6000000000c10a01?, 0x12bcd5c00?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34c10a20 sp=0x36af34c109e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af34c92000, {0x36af3da68000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34c10ac0 sp=0x36af34c10a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34c82008, {0x36af3da68000?, 0x2be000?, 0x2be000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34c10b00 sp=0x36af34c10ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34c82008})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34c10c90 sp=0x36af34c10b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34c82008})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34c10d10 sp=0x36af34c10c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af3486c1c0?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34c10eb0 sp=0x36af34c10d10 pc=0x1027a72b0
+main.main.func1(0x5)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34c10fb0 sp=0x36af34c10eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34c10fd0 sp=0x36af34c10fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34c10fd0 sp=0x36af34c10fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 14 gp=0x36af34878780 m=14 mp=0x36af34c80008 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af34b989c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34b98990 sp=0x36af34b98940 pc=0x10260dc60
+syscall.syscall(0x36af34b98a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af34b989e0 sp=0x36af34b98990 pc=0x10261f194
+syscall.read(0x36af34b82060?, {0x36af37624000?, 0x380010000000001?, 0x12bbbfbc0?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34b98a20 sp=0x36af34b989e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af34b82060, {0x36af37624000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34b98ac0 sp=0x36af34b98a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34b80010, {0x36af37624000?, 0x3e000?, 0x3e000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34b98b00 sp=0x36af34b98ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34b80010})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34b98c90 sp=0x36af34b98b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34b80010})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34b98d10 sp=0x36af34b98c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af34863260?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34b98eb0 sp=0x36af34b98d10 pc=0x1027a72b0
+main.main.func1(0x6)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34b98fb0 sp=0x36af34b98eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34b98fd0 sp=0x36af34b98fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34b98fd0 sp=0x36af34b98fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 15 gp=0x36af34878960 m=2 mp=0x36af346e4808 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af347889c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34788990 sp=0x36af34788940 pc=0x10260dc60
+syscall.syscall(0x36af34788a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af347889e0 sp=0x36af34788990 pc=0x10261f194
+syscall.read(0x36af3489a000?, {0x36af35b10000?, 0x380010000788a01?, 0x105051470?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34788a20 sp=0x36af347889e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af3489a000, {0x36af35b10000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34788ac0 sp=0x36af34788a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34898000, {0x36af35b10000?, 0x2a000?, 0x2a000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34788b00 sp=0x36af34788ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34898000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34788c90 sp=0x36af34788b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34898000})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34788d10 sp=0x36af34788c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af346ffdc0?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34788eb0 sp=0x36af34788d10 pc=0x1027a72b0
+main.main.func1(0x7)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34788fb0 sp=0x36af34788eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34788fd0 sp=0x36af34788fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34788fd0 sp=0x36af34788fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 16 gp=0x36af34878b40 m=12 mp=0x36af3489e008 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af34a109c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34a10990 sp=0x36af34a10940 pc=0x10260dc60
+syscall.syscall(0x36af34a10a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af34a109e0 sp=0x36af34a10990 pc=0x10261f194
+syscall.read(0x36af3471a000?, {0x36af3b084000?, 0x380010000a10a01?, 0x105053270?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34a10a20 sp=0x36af34a109e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af3471a000, {0x36af3b084000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34a10ac0 sp=0x36af34a10a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34702010, {0x36af3b084000?, 0x138000?, 0x138000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34a10b00 sp=0x36af34a10ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34702010})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34a10c90 sp=0x36af34a10b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34702010})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34a10d10 sp=0x36af34a10c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af346fed90?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34a10eb0 sp=0x36af34a10d10 pc=0x1027a72b0
+main.main.func1(0x8)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34a10fb0 sp=0x36af34a10eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34a10fd0 sp=0x36af34a10fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34a10fd0 sp=0x36af34a10fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 17 gp=0x36af34878d20 m=17 mp=0x36af34910808 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af34a149c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34a14990 sp=0x36af34a14940 pc=0x10260dc60
+syscall.syscall(0x36af34a14a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af34a149e0 sp=0x36af34a14990 pc=0x10261f194
+syscall.read(0x36af34b82000?, {0x36af3b516000?, 0x380010000a14a01?, 0x12b965048?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34a14a20 sp=0x36af34a149e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af34b82000, {0x36af3b516000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34a14ac0 sp=0x36af34a14a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34b80000, {0x36af3b516000?, 0x138000?, 0x138000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34a14b00 sp=0x36af34a14ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34b80000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34a14c90 sp=0x36af34a14b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34b80000})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34a14d10 sp=0x36af34a14c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af3486c770?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34a14eb0 sp=0x36af34a14d10 pc=0x1027a72b0
+main.main.func1(0x9)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34a14fb0 sp=0x36af34a14eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34a14fd0 sp=0x36af34a14fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34a14fd0 sp=0x36af34a14fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 19 gp=0x36af348790e0 m=6 mp=0x36af34980808 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af349009c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34900990 sp=0x36af34900940 pc=0x10260dc60
+syscall.syscall(0x36af34900a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af349009e0 sp=0x36af34900990 pc=0x10261f194
+syscall.read(0x36af34a82000?, {0x36af382a6000?, 0x380010000900a01?, 0x12b9240a8?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34900a20 sp=0x36af349009e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af34a82000, {0x36af382a6000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34900ac0 sp=0x36af34900a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34a80000, {0x36af382a6000?, 0x10261fc90?, 0x10?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34900b00 sp=0x36af34900ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34a80000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34900c90 sp=0x36af34900b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34a80000})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34900d10 sp=0x36af34900c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af34862540?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34900eb0 sp=0x36af34900d10 pc=0x1027a72b0
+main.main.func1(0xb)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34900fb0 sp=0x36af34900eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34900fd0 sp=0x36af34900fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34900fd0 sp=0x36af34900fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 20 gp=0x36af348792c0 m=4 mp=0x36af346e5008 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af3478d9c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af3478d990 sp=0x36af3478d940 pc=0x10260dc60
+syscall.syscall(0x36af3478da18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af3478d9e0 sp=0x36af3478d990 pc=0x10261f194
+syscall.read(0x36af348495c0?, {0x36af3682c000?, 0x38001000078da01?, 0x12b8e4968?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af3478da20 sp=0x36af3478d9e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af348495c0, {0x36af3682c000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af3478dac0 sp=0x36af3478da20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af3467e0b0, {0x36af3682c000?, 0x1d4000?, 0x1d4000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af3478db00 sp=0x36af3478dac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af3467e0b0})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af3478dc90 sp=0x36af3478db00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af3467e0b0})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af3478dd10 sp=0x36af3478dc90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af346f8480?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af3478deb0 sp=0x36af3478dd10 pc=0x1027a72b0
+main.main.func1(0xc)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af3478dfb0 sp=0x36af3478deb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af3478dfd0 sp=0x36af3478dfb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af3478dfd0 sp=0x36af3478dfd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 21 gp=0x36af348794a0 m=9 mp=0x36af34a00808 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af34a159c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34a15990 sp=0x36af34a15940 pc=0x10260dc60
+syscall.syscall(0x36af34a15a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af34a159e0 sp=0x36af34a15990 pc=0x10261f194
+syscall.read(0x36af34a24000?, {0x36af3ab30000?, 0x380010000a15a01?, 0x12b8e48c8?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34a15a20 sp=0x36af34a159e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af34a24000, {0x36af3ab30000, 0x41c000, 0x41c000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34a15ac0 sp=0x36af34a15a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34a02010, {0x36af3ab30000?, 0x2be000?, 0x2be000?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34a15b00 sp=0x36af34a15ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34a02010})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34a15c90 sp=0x36af34a15b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34a02010})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34a15d10 sp=0x36af34a15c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af346f8b80?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34a15eb0 sp=0x36af34a15d10 pc=0x1027a72b0
+main.main.func1(0xd)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34a15fb0 sp=0x36af34a15eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34a15fd0 sp=0x36af34a15fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34a15fd0 sp=0x36af34a15fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 22 gp=0x36af34879680 m=22 mp=0x36af3489f008 [syscall]:
+syscall.syscalln(0x10261fbe0, {0x36af34c149c0, 0x3, 0x3})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/sys_darwin.go:38 +0x20 fp=0x36af34c14990 sp=0x36af34c14940 pc=0x10260dc60
+syscall.syscall(0x36af34c14a18?, 0x102642ad4?, 0x800000?, 0x7ffff800000?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_darwin.go:365 +0x24 fp=0x36af34c149e0 sp=0x36af34c14990 pc=0x10261f194
+syscall.read(0x36af34c1a000?, {0x36af3bf24000?, 0x380010000c14a01?, 0x12b9a4328?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/zsyscall_darwin_arm64.go:1245 +0x48 fp=0x36af34c14a20 sp=0x36af34c149e0 pc=0x10261e658
+syscall.Read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:738
+internal/poll.(*FD).Read(0x36af34c1a000, {0x36af3bf24000, 0x2be000, 0x2be000})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/internal/poll/fd_unix.go:161 +0x1a0 fp=0x36af34c14ac0 sp=0x36af34c14a20 pc=0x102642bb0
+os.(*File).read(...)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file_posix.go:29
+os.(*File).Read(0x36af34c02008, {0x36af3bf24000?, 0x10261fc90?, 0x10?})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/os/file.go:144 +0x68 fp=0x36af34c14b00 sp=0x36af34c14ac0 pc=0x102646338
+io.ReadAll({0x102a7fee0, 0x36af34c02008})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/io/io.go:722 +0xe8 fp=0x36af34c14c90 sp=0x36af34c14b00 pc=0x10263f328
+github.com/llehouerou/go-m4a.Open({0x102a80840, 0x36af34c02008})
+	<HOME>/go/pkg/mod/github.com/llehouerou/go-m4a@v0.1.0/m4a.go:107 +0x44 fp=0x36af34c14d10 sp=0x36af34c14c90 pc=0x1027a4d84
+main.decodeOne({0x102a81030, 0x102b248c0}, {0x36af34863e30?, 0x0?})
+	/tmp/faad2_race/main.go:103 +0xf0 fp=0x36af34c14eb0 sp=0x36af34c14d10 pc=0x1027a72b0
+main.main.func1(0xe)
+	/tmp/faad2_race/main.go:76 +0xd0 fp=0x36af34c14fb0 sp=0x36af34c14eb0 pc=0x1027a7090
+main.main.gowrap1()
+	/tmp/faad2_race/main.go:84 +0x24 fp=0x36af34c14fd0 sp=0x36af34c14fb0 pc=0x1027a6fa4
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34c14fd0 sp=0x36af34c14fd0 pc=0x1026115f4
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 23 gp=0x36af34879860 m=11 mp=0x36af34910008 [running]:
+	goroutine running on other thread; stack unavailable
+created by main.main in goroutine 1
+	/tmp/faad2_race/main.go:72 +0x59c
+
+goroutine 33 gp=0x36af34d843c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x36af346f8980?, 0x36af34872000?, 0x0?, 0x0?, 0x102b248c0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af346dc720 sp=0x36af346dc700 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af346dc7b0 sp=0x36af346dc720 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af346dc7d0 sp=0x36af346dc7b0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af346dc7d0 sp=0x36af346dc7d0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 34 gp=0x36af34d845a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af3488e720 sp=0x36af3488e700 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af3488e7b0 sp=0x36af3488e720 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af3488e7d0 sp=0x36af3488e7b0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af3488e7d0 sp=0x36af3488e7d0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 35 gp=0x36af34d84780 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af3488ef20 sp=0x36af3488ef00 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af3488efb0 sp=0x36af3488ef20 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af3488efd0 sp=0x36af3488efb0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af3488efd0 sp=0x36af3488efd0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 36 gp=0x36af34d84960 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af3488f720 sp=0x36af3488f700 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af3488f7b0 sp=0x36af3488f720 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af3488f7d0 sp=0x36af3488f7b0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af3488f7d0 sp=0x36af3488f7d0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 37 gp=0x36af34d84b40 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af3488ff20 sp=0x36af3488ff00 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af3488ffb0 sp=0x36af3488ff20 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af3488ffd0 sp=0x36af3488ffb0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af3488ffd0 sp=0x36af3488ffd0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 38 gp=0x36af34d84d20 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34890720 sp=0x36af34890700 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af348907b0 sp=0x36af34890720 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af348907d0 sp=0x36af348907b0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af348907d0 sp=0x36af348907d0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 39 gp=0x36af34d84f00 m=nil [GC worker (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34890f20 sp=0x36af34890f00 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af34890fb0 sp=0x36af34890f20 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af34890fd0 sp=0x36af34890fb0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34890fd0 sp=0x36af34890fd0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 40 gp=0x36af34d850e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x1e7d27b9ddb9?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34891720 sp=0x36af34891700 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af348917b0 sp=0x36af34891720 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af348917d0 sp=0x36af348917b0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af348917d0 sp=0x36af348917d0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 41 gp=0x36af34d852c0 m=nil [GC worker (idle)]:
+runtime.gopark(0x1e7d27bb0bf8?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34891f20 sp=0x36af34891f00 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af34891fb0 sp=0x36af34891f20 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af34891fd0 sp=0x36af34891fb0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34891fd0 sp=0x36af34891fd0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 42 gp=0x36af34d854a0 m=nil [GC worker (idle)]:
+runtime.gopark(0x1e7d27bdd241?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34da6720 sp=0x36af34da6700 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af34da67b0 sp=0x36af34da6720 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af34da67d0 sp=0x36af34da67b0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34da67d0 sp=0x36af34da67d0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 43 gp=0x36af34d85680 m=nil [GC worker (idle)]:
+runtime.gopark(0x1e7d27bb2026?, 0x3?, 0x2f?, 0x6?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34da6f20 sp=0x36af34da6f00 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af34da6fb0 sp=0x36af34da6f20 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af34da6fd0 sp=0x36af34da6fb0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34da6fd0 sp=0x36af34da6fd0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 44 gp=0x36af34d85860 m=nil [GC worker (idle)]:
+runtime.gopark(0x1e7d27b9cccb?, 0x1?, 0x14?, 0x58?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34da7720 sp=0x36af34da7700 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af34da77b0 sp=0x36af34da7720 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af34da77d0 sp=0x36af34da77b0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34da77d0 sp=0x36af34da77d0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 45 gp=0x36af34d85a40 m=nil [GC worker (idle)]:
+runtime.gopark(0x1e7d27bd086e?, 0x1?, 0x37?, 0xca?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34da7f20 sp=0x36af34da7f00 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af34da7fb0 sp=0x36af34da7f20 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af34da7fd0 sp=0x36af34da7fb0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34da7fd0 sp=0x36af34da7fd0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 46 gp=0x36af34d85c20 m=nil [GC worker (idle)]:
+runtime.gopark(0x1e7d27bb3ad8?, 0x3?, 0xb7?, 0x7a?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34da8720 sp=0x36af34da8700 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af34da87b0 sp=0x36af34da8720 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af34da87d0 sp=0x36af34da87b0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34da87d0 sp=0x36af34da87d0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 47 gp=0x36af34dac000 m=nil [GC worker (idle)]:
+runtime.gopark(0x1e7d27bdf6e0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34da8f20 sp=0x36af34da8f00 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af34da8fb0 sp=0x36af34da8f20 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af34da8fd0 sp=0x36af34da8fb0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34da8fd0 sp=0x36af34da8fd0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
+
+goroutine 48 gp=0x36af34dac1e0 m=nil [GC worker (idle)]:
+runtime.gopark(0x102b25ec0?, 0x1?, 0x16?, 0x7f?, 0x0?)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/proc.go:462 +0xbc fp=0x36af34f00f20 sp=0x36af34f00f00 pc=0x10260ad7c
+runtime.gcBgMarkWorker(0x36af34d9c000)
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1791 +0xe0 fp=0x36af34f00fb0 sp=0x36af34f00f20 pc=0x1025b84d0
+runtime.gcBgMarkStartWorkers.gowrap1()
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x20 fp=0x36af34f00fd0 sp=0x36af34f00fb0 pc=0x1025b83d0
+runtime.goexit({})
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/asm_arm64.s:1447 +0x4 fp=0x36af34f00fd0 sp=0x36af34f00fd0 pc=0x1026115f4
+created by runtime.gcBgMarkStartWorkers in goroutine 10
+	<HOME>/.local/share/mise/installs/go/1.26.2/src/runtime/mgc.go:1695 +0x134
